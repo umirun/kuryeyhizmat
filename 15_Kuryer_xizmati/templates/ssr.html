@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <h1>Filiallar tarmog'i</h1>
+  <p class="note">Posilka jo'natish xizmati: filiallar, narxni hisoblash, kuzatuv kodi bilan ochiq kuzatish, kuryer uchun yetkazish holatlari. Bu sahifa <b>serverda</b> tayyorlangan (SSR): Django HTML'ni tayyor holda yuboradi.</p>
+</section>
+<div class="hub">
+  {% for item in items %}
+    <article class="tile">{% include "_card.html" %}</article>
+  {% empty %}
+    <p>Hozircha ma'lumot yo'q. <code>python manage.py seed</code> buyrug'ini ishga tushiring.</p>
+  {% endfor %}
+</div>
+{% endblock %}

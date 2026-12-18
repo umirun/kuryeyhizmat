@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="page-head">
+  <h1>Filiallar tarmog'i</h1>
+  <p class="note">Bu sahifa <b>brauzerda</b> yig'iladi (CSR): JavaScript ma'lumotni <code id="api-url"></code> manzilidan JSON ko'rinishida oladi.</p>
+</section>
+<form id="search-form" class="search" role="search">
+  <input id="search" type="search" placeholder="Qidirish..." aria-label="Qidirish">
+  <button type="submit">Qidirish</button>
+</form>
+<p id="status" class="status" role="status">Yuklanmoqda...</p>
+<div id="list" class="hub"></div>
+<nav class="pager" aria-label="Sahifalar">
+  <button id="prev" type="button" disabled>Oldingi</button>
+  <button id="next" type="button" disabled>Keyingi</button>
+</nav>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/csr.js' %}"></script>
+<script src="{% static 'js/card.js' %}"></script>
+<script>start();</script>
+{% endblock %}

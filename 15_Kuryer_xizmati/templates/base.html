@@ -1,0 +1,30 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuryer xizmati</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'home' %}"><span class="dot" aria-hidden="true"></span>KURYER<b>/24</b></a>
+    <nav class="seg" aria-label="Asosiy menyu">
+      <a href="{% url 'home' %}">SSR</a>
+      <a href="{% url 'csr' %}">CSR</a>
+      <a href="{% url 'swagger' %}">Swagger</a>
+      <a href="{% url 'redoc' %}">Redoc</a>
+      <a href="/api/">API</a>
+      <a href="{% url 'admin:index' %}">Admin</a>
+    </nav>
+  </header>
+  <section class="kpis" aria-label="Xizmat ko'rsatkichlari">
+    <div class="kpi"><span>Bazaviy narx</span><b>15 000</b><small>so'm</small></div>
+    <div class="kpi"><span>Har bir kg</span><b>+5 000</b><small>so'm</small></div>
+    <div class="kpi"><span>Boshqa shahar</span><b>+10 000</b><small>so'm</small></div>
+    <div class="kpi"><span>Kuzatish</span><b class="mono-sm">/api/track/{kod}/</b><small>ochiq endpoint</small></div>
+  </section>
+  <main class="page">{% block content %}{% endblock %}</main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

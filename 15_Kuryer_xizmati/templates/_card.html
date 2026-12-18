@@ -1,0 +1,10 @@
+<div class="tile-top">
+  <span class="code">{{ item.city|slice:":3"|upper }}-{{ item.pk|stringformat:"03d" }}</span>
+  {% if item.is_open_now %}<span class="state on">Ochiq</span>{% else %}<span class="state">Yopiq</span>{% endif %}
+</div>
+<h2>{{ item.city }} &middot; {{ item.name }}</h2>
+<p class="addr">{{ item.address }}</p>
+<dl class="meta">
+  <div><dt>Ish vaqti</dt><dd>{{ item.opens|time:"H:i" }} &ndash; {{ item.closes|time:"H:i" }}</dd></div>
+  <div><dt>Telefon</dt><dd>{{ item.phone }}</dd></div>
+</dl>
